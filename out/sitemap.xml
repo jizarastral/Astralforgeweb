@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://astralforgeae.com/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://astralforgeae.com/astral-ter-poster.jpg</video:thumbnail_loc>
+      <video:title>Astral Ter — Live Unedited Walkthrough</video:title>
+      <video:description>An operator assigns a task to a local model in Astral Ter, approves scoped Approve Once permission gates for file edit and test execution, and inspects the resulting diff and audit record.</video:description>
+      <video:content_loc>https://astralforgeae.com/astral-ter-walkthrough.mp4</video:content_loc>
+      <video:duration>40</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://astralforgeae.com/llms.txt</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

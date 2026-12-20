@@ -1,0 +1,32 @@
+# Astral — Governed AI Agents on Your Hardware
+
+> Astral builds governed AI agents that run on your own hardware. Agents draft plans inside an isolated sandbox; humans approve every scoped permission request at the authority gate (`Approve Once` / `Deny`) with full replayable audit and provenance.
+
+- Website: https://astralforgeae.com/
+- Contact: info@astralforgeae.com
+- Founder: Jizar Rawther (Dubai, United Arab Emirates)
+- Status: Private beta; design partners open
+
+## Core Products
+
+### Astral Ter (Astral Terminal)
+- Local operator workbench across Linux, Windows, and macOS.
+- Combines code editor, multi-pane PTY terminal, agent workspace, and multi-model discussion chamber.
+- Supports local GPU inference (Ollama) as well as Bring-Your-Own-Key (BYOK) providers.
+- Includes an instant Emergency Stop kill switch (`Ctrl+Shift+Esc`) that halts active streams and voids pending proposals.
+
+### Authority & Permission Gate
+- Separation between reasoning (sandboxed agent) and execution (host runner).
+- Every file mutation, shell command, or external action pauses at the gate until explicitly approved (`Approve Once`) or denied by a human operator.
+- Scope, reason, and target project are inspected before execution.
+
+### Sovereign Compute & Audit Provenance
+- Documents, databases, and execution logs stay on customer-owned hardware by default.
+- Every task, plan, approval decision, tool result, and output is recorded as a replayable audit trail.
+
+## Live Demo Video
+- Title: Astral Ter — Live Unedited Walkthrough
+- Video (MP4): https://astralforgeae.com/astral-ter-walkthrough.mp4
+- Video (WebM): https://astralforgeae.com/astral-ter-walkthrough.webm
+- Poster: https://astralforgeae.com/astral-ter-poster.jpg
+- Summary: Shows local Ollama (`qwen2.5-coder:7b`) running inside Astral Ter, proposing an edit to `invoice.py` and a `python3 -m unittest` command, pausing at two `Approve Once` gates, and completing with git diff verification.
