@@ -1007,12 +1007,12 @@
               <div class="hud-top">
                 <div class="hud-badge">
                   <span class="hud-dot" id="robotHudDot"></span>
-                  <span id="robotHudStatus">UNIT ASTRAL-01 · AWAITING GATE</span>
+                  <span id="robotHudStatus">UNIT ASTRAL-42 · AWAITING GATE</span>
                 </div>
                 <button type="button" class="hud-mode-btn" id="holoToggleBtn" title="Switch 3D shader mode: PBR Armor vs Hologram Wireframe">HOLOGRAM</button>
               </div>
 
-              <canvas id="robotCanvas" aria-label="Interactive 3D AI Robot unit tracking cursor and permission gate state"></canvas>
+              <canvas id="robotCanvas" aria-label="Interactive 3D AI Robot ASTRAL-42 tracking cursor and permission gate state"></canvas>
               <div id="webglWrap" aria-label="Interactive Three.js 3D Sovereign AI Sentinel"></div>
 
               <div class="robot-gate-bar">
@@ -1081,7 +1081,7 @@
               </div>
             </div>
           </div>
-          <p class="term-caption" data-i18n="term.caption">Illustrative workflow — synced live with Unit Astral-01 above. Real demo recording below, coming soon.</p>
+          <p class="term-caption" data-i18n="term.caption">Illustrative workflow — synced live with Unit Astral-42 above. Real demo recording below, coming soon.</p>
         </div>
 
         <div class="reveal">
@@ -1345,7 +1345,7 @@
         <div class="cut-shell reveal">
           <div class="cut-inner id-card singularity">
             <span class="id-tag" data-i18n="brand.c2.tag">02 / PERSONAL SUB-BRAND</span>
-            <h3>SINGULARITY MODE</h3>
+            <h3>SINGULARITY / 42</h3>
             <p class="motto" data-i18n="brand.c2.motto">Human intuition. Machine intelligence. One vision.</p>
             <p data-i18n="brand.c2.p">Human-AI integration fusing operator strategic thinking, liquid emerald telemetry and sculptural precision.</p>
           </div>
@@ -1651,7 +1651,7 @@
   }
 
   /* ================================================================
-     2. INTERACTIVE 3D CYBERNETIC ROBOT (ASTRAL-01 UNIT)
+     2. INTERACTIVE 3D CYBERNETIC ROBOT (ASTRAL-42 UNIT)
         Mouse-tracking 3D perspective robot synced with Permission Gate
      ================================================================ */
   var canvas = document.getElementById("robotCanvas");
@@ -1667,9 +1667,9 @@
   var stateColor = { r: 212, g: 175, b: 106 }; // Champagne Gold (waiting at gate)
 
   var STATE_COLORS = {
-    waiting:  { r: 212, g: 175, b: 106, hud: "UNIT ASTRAL-01 · AWAITING GATE", dotClass: "hud-dot" },
-    approved: { r: 0,   g: 216, b: 138, hud: "UNIT ASTRAL-01 · SCOPE GRANTED", dotClass: "hud-dot teal" },
-    denied:   { r: 255, g: 107, b: 91,  hud: "UNIT ASTRAL-01 · ACTION BLOCKED", dotClass: "hud-dot red" }
+    waiting:  { r: 212, g: 175, b: 106, hud: "UNIT ASTRAL-42 · AWAITING GATE", dotClass: "hud-dot" },
+    approved: { r: 0,   g: 216, b: 138, hud: "UNIT ASTRAL-42 · SCOPE GRANTED", dotClass: "hud-dot teal" },
+    denied:   { r: 255, g: 107, b: 91,  hud: "UNIT ASTRAL-42 · ACTION BLOCKED", dotClass: "hud-dot red" }
   };
 
   function setRobotState(next){
@@ -2727,7 +2727,7 @@
     requestAnimationFrame(animateWebGL);
   }
 
-  /* Initialize Three.js WebGL Sentinel if loaded; Canvas2D Astral-01 stays active otherwise */
+  /* Initialize Three.js WebGL Sentinel if loaded; Canvas2D Astral-42 stays active otherwise */
   if (window.THREE) {
     initThreeSentinel();
   } else {
@@ -3001,9 +3001,9 @@
      ================================================================ */
   var I18N = {
     en: {
-      "hud.waiting": "UNIT ASTRAL-01 · GATE WAITING",
-      "hud.approved": "UNIT ASTRAL-01 · SCOPE GRANTED",
-      "hud.denied": "UNIT ASTRAL-01 · EXECUTION HALTED",
+      "hud.waiting": "UNIT ASTRAL-42 · GATE WAITING",
+      "hud.approved": "UNIT ASTRAL-42 · SCOPE GRANTED",
+      "hud.denied": "UNIT ASTRAL-42 · EXECUTION HALTED",
       "hud.holo": "HOLOGRAM",
       "hud.armor": "ARMOR 3D",
       "hud.offline": "OFFLINE 3D",
@@ -3092,7 +3092,7 @@
       "term.s0": "تلخيص فواتير الموردين",
       "term.s1": "تحديث سجلات المخزون",
       "term.s2": "إرسال التقرير الأسبوعي",
-      "term.caption": "سير عمل توضيحي — متزامن مباشرة مع الوحدة Astral-01 أعلاه.",
+      "term.caption": "سير عمل توضيحي — متزامن مباشرة مع الوحدة Astral-42 أعلاه.",
       "term.tag": "البوابة التفاعلية",
       "term.h2": "البشر يمسكون بمفتاح التشغيل.",
       "term.p": "اختر أي مهمة في الطرفية ووافق على طلبها المحدد النطاق أو ارفضه. لا يتجاوز الوكيل حدوده الممنوحة أبداً — وكل قرار يوثق في سجل تدقيق غير قابل للتعديل.",
@@ -3274,9 +3274,9 @@
       "nav.partners": "شركاء التصميم",
       "nav.contact": "تواصل معنا",
       "foot.meta": "تجربة خاصة · الزمرد السيادي · دبي، الإمارات",
-      "hud.waiting": "الوحدة ASTRAL-01 · بوابة الانتظار",
-      "hud.approved": "الوحدة ASTRAL-01 · تم منح الإذن",
-      "hud.denied": "الوحدة ASTRAL-01 · تم إيقاف التنفيذ",
+      "hud.waiting": "الوحدة ASTRAL-42 · بوابة الانتظار",
+      "hud.approved": "الوحدة ASTRAL-42 · تم منح الإذن",
+      "hud.denied": "الوحدة ASTRAL-42 · تم إيقاف التنفيذ",
       "hud.holo": "هولوغرام",
       "hud.armor": "درع ثلاثي الأبعاد",
       "hud.offline": "ثلاثي الأبعاد محلي",
@@ -3365,7 +3365,7 @@
       "term.s0": "Résumer factures fournisseurs",
       "term.s1": "Mettre à jour les stocks",
       "term.s2": "Envoyer rapport hebdomadaire",
-      "term.caption": "Flux illustratif — synchronisé en direct avec l'unité Astral-01 ci-dessus.",
+      "term.caption": "Flux illustratif — synchronisé en direct avec l'unité Astral-42 ci-dessus.",
       "term.tag": "Portail interactif",
       "term.h2": "Les humains gardent la clé de contact.",
       "term.p": "Sélectionnez un scénario et approuvez ou refusez sa portée. Un agent n'agit jamais hors du périmètre accordé — tout est horodaté dans le registre d'audit.",
@@ -3547,9 +3547,9 @@
       "nav.partners": "Partenaires pilotes",
       "nav.contact": "Contact",
       "foot.meta": "BÊTA PRIVÉE · EMERALD SOVEREIGN · DUBAÏ, ÉAU",
-      "hud.waiting": "UNITÉ ASTRAL-01 · EN ATTENTE",
-      "hud.approved": "UNITÉ ASTRAL-01 · PORTÉE ACCORDÉE",
-      "hud.denied": "UNITÉ ASTRAL-01 · EXÉCUTION STOPPÉE",
+      "hud.waiting": "UNITÉ ASTRAL-42 · EN ATTENTE",
+      "hud.approved": "UNITÉ ASTRAL-42 · PORTÉE ACCORDÉE",
+      "hud.denied": "UNITÉ ASTRAL-42 · EXÉCUTION STOPPÉE",
       "hud.holo": "HOLOGRAMME",
       "hud.armor": "ARMURE 3D",
       "hud.offline": "3D HORS LIGNE",
@@ -3638,7 +3638,7 @@
       "term.s0": "汇总供应商发票",
       "term.s1": "更新库存台账",
       "term.s2": "发送周度运营报告",
-      "term.caption": "流程演示 — 与上方 Astral-01 机体实时同步。",
+      "term.caption": "流程演示 — 与上方 Astral-42 机体实时同步。",
       "term.tag": "交互式闸门",
       "term.h2": "人类始终掌握启动钥匙。",
       "term.p": "选择任意任务并在终端中批准或拒绝其权限申请。智能体绝不会越出既定围栏，每次审批与拒绝均写入只增不删的审计账本。",
@@ -3820,9 +3820,9 @@
       "nav.partners": "设计伙伴",
       "nav.contact": "联系",
       "foot.meta": "私密内测 · 翡翠主权 · 阿联酋迪拜",
-      "hud.waiting": "UNIT ASTRAL-01 · 等待闸门",
-      "hud.approved": "UNIT ASTRAL-01 · 已授权执行",
-      "hud.denied": "UNIT ASTRAL-01 · 执行已终止",
+      "hud.waiting": "UNIT ASTRAL-42 · 等待闸门",
+      "hud.approved": "UNIT ASTRAL-42 · 已授权执行",
+      "hud.denied": "UNIT ASTRAL-42 · 执行已终止",
       "hud.holo": "全息线框",
       "hud.armor": "3D 装甲",
       "hud.offline": "离线 3D",
@@ -3911,7 +3911,7 @@
       "term.s0": "Resumir facturas",
       "term.s1": "Actualizar inventario",
       "term.s2": "Enviar informe semanal",
-      "term.caption": "Flujo ilustrativo — sincronizado en vivo con la unidad Astral-01 arriba.",
+      "term.caption": "Flujo ilustrativo — sincronizado en vivo con la unidad Astral-42 arriba.",
       "term.tag": "Puerta interactiva",
       "term.h2": "Los humanos conservan la llave de encendido.",
       "term.p": "Elige un flujo en la terminal y aprueba o deniega su alcance. El agente jamás supera su perímetro autorizado; todo queda sellado en el registro.",
@@ -4093,9 +4093,9 @@
       "nav.partners": "Socios de diseño",
       "nav.contact": "Contacto",
       "foot.meta": "BETA PRIVADA · EMERALD SOVEREIGN · DUBÁI, EAU",
-      "hud.waiting": "UNIDAD ASTRAL-01 · EN ESPERA",
-      "hud.approved": "UNIDAD ASTRAL-01 · ALCANCE APROBADO",
-      "hud.denied": "UNIDAD ASTRAL-01 · EJECUCIÓN DETENIDA",
+      "hud.waiting": "UNIDAD ASTRAL-42 · EN ESPERA",
+      "hud.approved": "UNIDAD ASTRAL-42 · ALCANCE APROBADO",
+      "hud.denied": "UNIDAD ASTRAL-42 · EJECUCIÓN DETENIDA",
       "hud.holo": "HOLOGRAMA",
       "hud.armor": "ARMADURA 3D",
       "hud.offline": "3D SIN RED",
@@ -4184,7 +4184,7 @@
       "term.s0": "Свести счета поставщиков",
       "term.s1": "Обновить складской учёт",
       "term.s2": "Отправить недельный отчёт",
-      "term.caption": "Демо-сценарий — синхронизирован с модулем Astral-01 выше.",
+      "term.caption": "Демо-сценарий — синхронизирован с модулем Astral-42 выше.",
       "term.tag": "Интерактивный шлюз",
       "term.h2": "Ключ зажигания всегда у человека.",
       "term.p": "Выберите процесс и одобрите или отклоните запрос. Агент никогда не выходит за пределы допуска — каждое решение фиксируется в неизменяемом журнале.",
@@ -4366,9 +4366,9 @@
       "nav.partners": "Дизайн-партнёры",
       "nav.contact": "Контакты",
       "foot.meta": "ЗАКРЫТАЯ БЕТА · EMERALD SOVEREIGN · ДУБАЙ, ОАЭ",
-      "hud.waiting": "МОДУЛЬ ASTRAL-01 · ОЖИДАНИЕ ШЛЮЗА",
-      "hud.approved": "МОДУЛЬ ASTRAL-01 · ДОСТУП РАЗРЕШЁН",
-      "hud.denied": "МОДУЛЬ ASTRAL-01 · ЗАПУСК ОСТАНОВЛЕН",
+      "hud.waiting": "МОДУЛЬ ASTRAL-42 · ОЖИДАНИЕ ШЛЮЗА",
+      "hud.approved": "МОДУЛЬ ASTRAL-42 · ДОСТУП РАЗРЕШЁН",
+      "hud.denied": "МОДУЛЬ ASTRAL-42 · ЗАПУСК ОСТАНОВЛЕН",
       "hud.holo": "ГОЛОГРАММА",
       "hud.armor": "БРОНЯ 3D",
       "hud.offline": "ОФФЛАЙН 3D",
