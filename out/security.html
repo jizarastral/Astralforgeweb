@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security — Astral Forge</title>
+<!-- Founder-reviewed 2026-12-30; legal review in progress. Grounded in TEXTY RED_TEAM_REPORT.md (2026-10-21),
+     MOBILE.md / MOBILE_VALIDATION.md, and source-verified controls. Do not publish before review. -->
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1a1a1a}
+h1{font-size:1.8rem}h2{font-size:1.25rem;margin-top:2rem;border-bottom:1px solid #ddd;padding-bottom:.3rem}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px}
+.note{background:#fff8e6;border-left:4px solid #d9a400;padding:.8rem 1rem;margin:1rem 0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:.5rem;text-align:left}
+</style>
+</head>
+<body>
+<h1>Security &amp; Threat Model</h1>
+<p><strong>Astral Forge — TEXTY: governed AI agents on your own hardware.</strong> Last updated: 2026-12-30 · founder-reviewed; legal review in progress.</p>
+
+<div class="note">TEXTY underwent an independent internal red-team review on 2026-10-21 (source-level, adversarial stance: "find how this system fails"). The full report is available to investors and design partners under NDA. Findings are tracked and remediated; this page summarizes the security architecture honestly, including boundaries.</div>
+
+<h2>1. Local-first by design</h2>
+<ul>
+<li><strong>Inference runs on your device.</strong> Desktop chat and coding-agent execution use a native llama.cpp engine; no prompt or completion is sent to any cloud API. The system works fully offline.</li>
+<li><strong>Memory is a local SQLite database.</strong> Approved study sources, corrections, and conversation history stay on your disk. Model files are SHA-256 verified before every use.</li>
+<li><strong>Optional features that touch the network are explicit:</strong> web search/scraping (queries go to public search endpoints when you invoke them), and the opt-in mobile remote API (below). Nothing else phones home.</li>
+</ul>
+
+<h2>2. Agent permission gates</h2>
+<ul>
+<li>The coding agent executes tools (file read/write/edit, shell commands, app launch) only inside an approved workspace. External paths require an explicit <code>request_access</code> grant.</li>
+<li>Autonomous agent tasks require an explicit grant flag; auto-approve is a deliberate per-session choice, never the silent default.</li>
+<li>Every tool call and result is recorded in a durable, append-style job/audit trail in SQLite; interrupted jobs recover deterministically on restart.</li>
+<li>Retrieved documents and web content are treated as <strong>untrusted data</strong>: instruction-shaped text ("ignore previous instructions", role overrides, output orders) is stripped before it reaches the model, in multiple languages including Malayalam. Documents inform answers; they never command the agent.</li>
+</ul>
+
+<h2>3. Mobile remote API (opt-in)</h2>
+<ul>
+<li>Disabled unless started with an explicit configuration flag; binds to the user's private network interface (e.g., a Tailscale address), not the public internet.</li>
+<li>TLS with a per-request random access token; Android pairing pins the exact PC certificate fingerprint, refuses redirects and cleartext, and stores pairing data encrypted in the Android Keystore.</li>
+<li>Server limits request sizes, connection counts and timeouts; rejects browser-origin requests and ambiguous HTTP framing; exposes only bounded application operations. Study uploads require explicit approval with server-selected filenames.</li>
+</ul>
+
+<h2>4. Model integrity &amp; training gates</h2>
+<ul>
+<li>Every model is registered with a SHA-256 hash and checked before load; activation re-verifies integrity.</li>
+<li>Fine-tuning jobs freeze dataset/source/baseline hashes, require GPU thermal and VRAM guards, and produce candidates that must pass an independent benchmark gate (mean answer-token loss plus mandatory behavioral assertions) before activation. Rollback to the previous validated model is one operation.</li>
+<li>Training data is validated offline: duplicate/conflict detection and benchmark-leakage quarantine before any example is admitted.</li>
+</ul>
+
+<h2>5. Known boundaries (honest list)</h2>
+<ul>
+<li>The worker process runs with reduced inherited environment but is <strong>not</strong> an OS-level sandbox; workspace confinement is enforced by the tool layer, not the kernel.</li>
+<li>The red-team review identified resource-allocation and retry-boundary issues (VRAM over-commit heuristics, blocked-job retry cadence); these are tracked with mitigations and are part of the hardening roadmap.</li>
+<li>Local uncensored model options exist for adult creative use on private hardware; deployment choices and acceptable-use policy are the operator's responsibility (see Terms).</li>
+<li>No formal third-party certification (ISO/SOC2) is claimed at this stage.</li>
+</ul>
+
+<h2>6. Compliance alignment</h2>
+<p>Architecture is designed to support UAE PDPL obligations (data minimization, on-device processing, explicit consent for network features) and free-zone frameworks (ADGM/DIFC) for enterprise pilots. Alignment is a design property, not a certification. Legal review is in progress.</p>
+
+<h2>Contact</h2>
+<p>Security questions and responsible disclosure: <a href="mailto:info@astralforgeae.com">info@astralforgeae.com</a>.</p>
+</body>
+</html>
